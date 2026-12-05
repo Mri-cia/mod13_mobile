@@ -40,7 +40,7 @@ class _JurnalHomePageState extends State<JurnalHomePage> {
   final controller = Controller();
   final List<User> _items = [];
 
-  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
   @override
@@ -51,7 +51,7 @@ class _JurnalHomePageState extends State<JurnalHomePage> {
 
   @override
   void dispose() {
-    _titleController.dispose();
+    _nameController.dispose();
     _descriptionController.dispose();
     super.dispose();
   }
@@ -75,24 +75,24 @@ class _JurnalHomePageState extends State<JurnalHomePage> {
 
   void _handleSave() {
     controller
-        .createUser(_titleController.text, _descriptionController.text)
+        .createUser(_nameController.text, _descriptionController.text)
         .then((_) {
           setState(() {
             _items.add(
               User(
-                name: _titleController.text,
+                name: _nameController.text,
                 description: _descriptionController.text,
               ),
             );
           });
         });
-    _titleController.clear();
+    _nameController.clear();
     _descriptionController.clear();
     Navigator.of(context).pop();
   }
 
   void _showAddDataSheet() {
-    _titleController.clear();
+    _nameController.clear();
     _descriptionController.clear();
 
     showModalBottomSheet<void>(
@@ -123,10 +123,10 @@ class _JurnalHomePageState extends State<JurnalHomePage> {
               ),
               const SizedBox(height: 20),
               TextField(
-                controller: _titleController,
+                controller: _nameController,
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
-                  labelText: 'Title',
+                  labelText: 'Name',
                   labelStyle: const TextStyle(color: Color(0xFF7B808A)),
                   floatingLabelStyle: const TextStyle(color: Color(0xFF4A6491)),
                   border: OutlineInputBorder(
